@@ -1,0 +1,744 @@
+{
+  "info": {
+    "name": "Order API (BE-CTC-2026)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Run top to bottom. Set the apiKey variable first. Example responses were recorded from http://localhost:3311."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3311"
+    },
+    {
+      "key": "apiKey",
+      "value": ""
+    },
+    {
+      "key": "orderId",
+      "value": ""
+    },
+    {
+      "key": "idempotencyKey",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/health"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Real response (200)",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/health"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"status\": \"ok\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Create order",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          },
+          {
+            "key": "content-type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{idempotencyKey}}"
+          }
+        ],
+        "url": "{{baseUrl}}/v1/orders",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"currency\": \"INR\",\n  \"items\": [\n    {\n      \"product\": \"Silk saree\",\n      \"quantity\": 1,\n      \"unitPrice\": 899900\n    },\n    {\n      \"product\": \"Cotton kurta\",\n      \"quantity\": 2,\n      \"unitPrice\": 149900\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.collectionVariables.set('idempotencyKey', 'postman-' + pm.variables.replaceIn('{{$guid}}'));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status is 201', () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set('orderId', pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Real response (201)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{idempotencyKey}}"
+              }
+            ],
+            "url": "{{baseUrl}}/v1/orders",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"currency\": \"INR\",\n  \"items\": [\n    {\n      \"product\": \"Silk saree\",\n      \"quantity\": 1,\n      \"unitPrice\": 899900\n    },\n    {\n      \"product\": \"Cotton kurta\",\n      \"quantity\": 2,\n      \"unitPrice\": 149900\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"id\": \"77f111f5-4ce7-4835-bb36-8a2899b19887\",\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"currency\": \"INR\",\n  \"items\": [\n    {\n      \"product\": \"Silk saree\",\n      \"quantity\": 1,\n      \"unitPrice\": 899900,\n      \"lineTotal\": 899900\n    },\n    {\n      \"product\": \"Cotton kurta\",\n      \"quantity\": 2,\n      \"unitPrice\": 149900,\n      \"lineTotal\": 299800\n    }\n  ],\n  \"total\": 1199700,\n  \"status\": \"pending\",\n  \"createdAt\": \"2026-12-29T12:17:35.592Z\",\n  \"updatedAt\": \"2026-12-29T12:17:35.592Z\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Create again with the same Idempotency-Key (returns the same order)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          },
+          {
+            "key": "content-type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{idempotencyKey}}"
+          }
+        ],
+        "url": "{{baseUrl}}/v1/orders",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"currency\": \"INR\",\n  \"items\": [\n    {\n      \"product\": \"Silk saree\",\n      \"quantity\": 1,\n      \"unitPrice\": 899900\n    },\n    {\n      \"product\": \"Cotton kurta\",\n      \"quantity\": 2,\n      \"unitPrice\": 149900\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Real response (200)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{idempotencyKey}}"
+              }
+            ],
+            "url": "{{baseUrl}}/v1/orders",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"currency\": \"INR\",\n  \"items\": [\n    {\n      \"product\": \"Silk saree\",\n      \"quantity\": 1,\n      \"unitPrice\": 899900\n    },\n    {\n      \"product\": \"Cotton kurta\",\n      \"quantity\": 2,\n      \"unitPrice\": 149900\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"id\": \"77f111f5-4ce7-4835-bb36-8a2899b19887\",\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"currency\": \"INR\",\n  \"items\": [\n    {\n      \"product\": \"Silk saree\",\n      \"quantity\": 1,\n      \"unitPrice\": 899900,\n      \"lineTotal\": 899900\n    },\n    {\n      \"product\": \"Cotton kurta\",\n      \"quantity\": 2,\n      \"unitPrice\": 149900,\n      \"lineTotal\": 299800\n    }\n  ],\n  \"total\": 1199700,\n  \"status\": \"pending\",\n  \"createdAt\": \"2026-12-29T12:17:35.592Z\",\n  \"updatedAt\": \"2026-12-29T12:17:35.592Z\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Get order",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "url": "{{baseUrl}}/v1/orders/{{orderId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Real response (200)",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": "{{baseUrl}}/v1/orders/{{orderId}}"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"id\": \"77f111f5-4ce7-4835-bb36-8a2899b19887\",\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"currency\": \"INR\",\n  \"items\": [\n    {\n      \"product\": \"Silk saree\",\n      \"quantity\": 1,\n      \"unitPrice\": 899900,\n      \"lineTotal\": 899900\n    },\n    {\n      \"product\": \"Cotton kurta\",\n      \"quantity\": 2,\n      \"unitPrice\": 149900,\n      \"lineTotal\": 299800\n    }\n  ],\n  \"total\": 1199700,\n  \"status\": \"pending\",\n  \"createdAt\": \"2026-12-29T12:17:35.592Z\",\n  \"updatedAt\": \"2026-12-29T12:17:35.592Z\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "List orders",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "url": "{{baseUrl}}/v1/orders?limit=2"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Real response (200)",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": "{{baseUrl}}/v1/orders?limit=2"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"data\": [\n    {\n      \"id\": \"77f111f5-4ce7-4835-bb36-8a2899b19887\",\n      \"customer\": {\n        \"name\": \"Asha Verma\",\n        \"email\": \"asha@example.com\"\n      },\n      \"currency\": \"INR\",\n      \"items\": [\n        {\n          \"product\": \"Silk saree\",\n          \"quantity\": 1,\n          \"unitPrice\": 899900,\n          \"lineTotal\": 899900\n        },\n        {\n          \"product\": \"Cotton kurta\",\n          \"quantity\": 2,\n          \"unitPrice\": 149900,\n          \"lineTotal\": 299800\n        }\n      ],\n      \"total\": 1199700,\n      \"status\": \"pending\",\n      \"createdAt\": \"2026-12-29T12:17:35.592Z\",\n      \"updatedAt\": \"2026-12-29T12:17:35.592Z\"\n    }\n  ],\n  \"nextCursor\": null\n}"
+        }
+      ]
+    },
+    {
+      "name": "Update items",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          },
+          {
+            "key": "content-type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/v1/orders/{{orderId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"items\": [\n    {\n      \"product\": \"Silk saree\",\n      \"quantity\": 2,\n      \"unitPrice\": 899900\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Real response (200)",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/v1/orders/{{orderId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    {\n      \"product\": \"Silk saree\",\n      \"quantity\": 2,\n      \"unitPrice\": 899900\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"id\": \"77f111f5-4ce7-4835-bb36-8a2899b19887\",\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"currency\": \"INR\",\n  \"items\": [\n    {\n      \"product\": \"Silk saree\",\n      \"quantity\": 2,\n      \"unitPrice\": 899900,\n      \"lineTotal\": 1799800\n    }\n  ],\n  \"total\": 1799800,\n  \"status\": \"pending\",\n  \"createdAt\": \"2026-12-29T12:17:35.592Z\",\n  \"updatedAt\": \"2026-12-29T12:17:35.620Z\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Mark as paid",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          },
+          {
+            "key": "content-type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/v1/orders/{{orderId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"paid\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Real response (200)",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/v1/orders/{{orderId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"paid\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"id\": \"77f111f5-4ce7-4835-bb36-8a2899b19887\",\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"currency\": \"INR\",\n  \"items\": [\n    {\n      \"product\": \"Silk saree\",\n      \"quantity\": 2,\n      \"unitPrice\": 899900,\n      \"lineTotal\": 1799800\n    }\n  ],\n  \"total\": 1799800,\n  \"status\": \"paid\",\n  \"createdAt\": \"2026-12-29T12:17:35.592Z\",\n  \"updatedAt\": \"2026-12-29T12:17:35.627Z\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Error: change items after payment",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          },
+          {
+            "key": "content-type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/v1/orders/{{orderId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"items\": [\n    {\n      \"product\": \"x\",\n      \"quantity\": 1,\n      \"unitPrice\": 1\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status is 409', () => pm.response.to.have.status(409));"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Real response (409)",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/v1/orders/{{orderId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    {\n      \"product\": \"x\",\n      \"quantity\": 1,\n      \"unitPrice\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Conflict",
+          "code": 409,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"error\": {\n    \"code\": \"ORDER_LOCKED\",\n    \"message\": \"Customer and items can only change while the order is pending; it is paid\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Cancel order",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "url": "{{baseUrl}}/v1/orders/{{orderId}}/cancel"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Real response (200)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": "{{baseUrl}}/v1/orders/{{orderId}}/cancel"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"id\": \"77f111f5-4ce7-4835-bb36-8a2899b19887\",\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"currency\": \"INR\",\n  \"items\": [\n    {\n      \"product\": \"Silk saree\",\n      \"quantity\": 2,\n      \"unitPrice\": 899900,\n      \"lineTotal\": 1799800\n    }\n  ],\n  \"total\": 1799800,\n  \"status\": \"cancelled\",\n  \"createdAt\": \"2026-12-29T12:17:35.592Z\",\n  \"updatedAt\": \"2026-12-29T12:17:35.636Z\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Error: invalid input",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          },
+          {
+            "key": "content-type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/v1/orders",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer\": {\n    \"name\": \"\",\n    \"email\": \"nope\"\n  },\n  \"items\": []\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status is 400', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Real response (400)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/v1/orders",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer\": {\n    \"name\": \"\",\n    \"email\": \"nope\"\n  },\n  \"items\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"error\": {\n    \"code\": \"VALIDATION_ERROR\",\n    \"message\": \"The request body is not valid\",\n    \"details\": [\n      {\n        \"path\": \"customer.name\",\n        \"message\": \"Too small: expected string to have >=1 characters\"\n      },\n      {\n        \"path\": \"customer.email\",\n        \"message\": \"Invalid email address\"\n      },\n      {\n        \"path\": \"items\",\n        \"message\": \"Too small: expected array to have >=1 items\"\n      }\n    ]\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Error: no API key",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "content-type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/v1/orders",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"currency\": \"INR\",\n  \"items\": [\n    {\n      \"product\": \"Silk saree\",\n      \"quantity\": 1,\n      \"unitPrice\": 899900\n    },\n    {\n      \"product\": \"Cotton kurta\",\n      \"quantity\": 2,\n      \"unitPrice\": 149900\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status is 401', () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Real response (401)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/v1/orders",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"currency\": \"INR\",\n  \"items\": [\n    {\n      \"product\": \"Silk saree\",\n      \"quantity\": 1,\n      \"unitPrice\": 899900\n    },\n    {\n      \"product\": \"Cotton kurta\",\n      \"quantity\": 2,\n      \"unitPrice\": 149900\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"error\": {\n    \"code\": \"UNAUTHORIZED\",\n    \"message\": \"Send a valid API key in the x-api-key header\"\n  }\n}"
+        }
+      ]
+    }
+  ]
+}

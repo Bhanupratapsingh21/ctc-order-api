@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 860" font-family="Segoe UI, Arial, sans-serif">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b42318"/></marker>
+</defs>
+<rect width="1400" height="860" fill="#fff"/>
+<text x="40" y="48" font-size="26" font-weight="700" fill="#0f172a">Reliable Shopify webhook processing</text>
+<text x="40" y="76" font-size="16" fill="#475569">Save first, answer fast, process later. Nothing is lost while a downstream service is down.</text>
+<g stroke-width="2">
+<rect x="40" y="180" width="190" height="110" rx="12" fill="#ecfdf3" stroke="#12805c"/>
+<rect x="330" y="150" width="270" height="170" rx="12" fill="#eff6ff" stroke="#2563eb"/>
+<rect x="710" y="150" width="270" height="170" rx="12" fill="#fefce8" stroke="#a16207"/>
+<rect x="710" y="440" width="270" height="150" rx="12" fill="#eff6ff" stroke="#2563eb"/>
+<rect x="1100" y="425" width="260" height="180" rx="12" fill="#f8fafc" stroke="#64748b"/>
+<rect x="330" y="440" width="270" height="150" rx="12" fill="#fef3f2" stroke="#b42318"/>
+<rect x="1100" y="150" width="260" height="170" rx="12" fill="#eff6ff" stroke="#2563eb"/>
+<rect x="40" y="690" width="1320" height="120" rx="12" fill="#f5f3ff" stroke="#6d28d9"/>
+</g>
+<g fill="#0f172a">
+<g font-size="19" font-weight="700">
+<text x="60" y="218">Shopify store</text><text x="350" y="186">Webhook receiver</text><text x="730" y="186">PostgreSQL inbox</text>
+<text x="730" y="476">Worker</text><text x="1120" y="462">Downstream services</text><text x="350" y="476">Dead letters</text>
+<text x="1120" y="186">Reconciliation job</text><text x="60" y="726">Monitoring and alerts</text></g>
+<g font-size="15" fill="#334155">
+<text x="60" y="244">orders/create</text><text x="60" y="266">products/update</text>
+<text x="350" y="214">1. Check HMAC on the raw body</text><text x="350" y="238">2. Save the event</text><text x="350" y="262">3. Return 200 (limit: 5 s)</text><text x="350" y="292">No business logic here</text>
+<text x="730" y="214">webhook_events table</text><text x="730" y="238">UNIQUE (webhook_id)</text><text x="730" y="262">status, attempts, next_attempt_at</text><text x="730" y="292">Acts as store and queue</text>
+<text x="730" y="504">Takes due events with</text><text x="730" y="528">FOR UPDATE SKIP LOCKED,</text><text x="730" y="552">applies each change once</text>
+<text x="1120" y="492">Inventory</text><text x="1120" y="516">Email / WhatsApp</text><text x="1120" y="540">Fulfilment</text><text x="1120" y="572">Any of these can be down</text>
+<text x="350" y="504">Failed 10 times (about 8.5 h)</text><text x="350" y="528">Kept with the last error</text><text x="350" y="552">Replayed by a person</text>
+<text x="1120" y="214">Hourly: asks the Shopify API</text><text x="1120" y="238">what changed, and adds</text><text x="1120" y="262">anything we never received</text>
+<text x="60" y="756">Age of the oldest waiting event  |  events waiting  |  dead letters  |  failure rate per service  |  invalid signatures</text>
+<text x="60" y="782">No event received for longer than usual  |  receiver response time (alert well before Shopify's 5 s limit)</text></g></g>
+<g fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#a)">
+<path d="M230 220H326"/><path d="M600 220H706"/><path d="M845 320V436"/><path d="M980 500H1096"/><path d="M1100 235H984"/></g>
+<g fill="none" stroke="#b42318" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#r)">
+<path d="M330 275H234"/><path d="M780 440V324"/><path d="M710 515H604"/><path d="M465 440V380H730V324"/></g>
+<g font-size="14.5" fill="#334155">
+<text x="243" y="208">webhook</text><text x="622" y="208">insert</text><text x="856" y="400">due events</text><text x="1000" y="488">call with</text><text x="1000" y="522">event id</text><text x="1004" y="223">missed events</text></g>
+<g font-size="14.5" fill="#b42318">
+<text x="236" y="300">no 2xx: retry</text><text x="236" y="318">8x over 4 h</text><text x="694" y="412">retry later</text><text x="612" y="505">gives up</text><text x="480" y="372">replay</text></g>
+</svg>
