@@ -4,8 +4,8 @@ A small REST API for managing orders, built for the Code To Couture backend assi
 
 | | |
 |---|---|
-| Live API | `LIVE_URL_HERE` |
-| Interactive docs (Swagger) | `LIVE_URL_HERE/docs` |
+| Live API | https://ctc-order-api-oqzh.onrender.com |
+| Interactive docs (Swagger) | https://ctc-order-api-oqzh.onrender.com/docs |
 | Postman collection | [postman/order-api.postman_collection.json](postman/order-api.postman_collection.json) |
 | Part 2: system design | [docs/system-design.md](docs/system-design.md) |
 | Walkthrough video | `VIDEO_URL_HERE` |
@@ -76,7 +76,11 @@ Writes are limited to 30 per minute per IP address. Extra requests get `429` wit
 BASE_URL=... API_KEY=... npm run loadtest
 ```
 
-Result against the live API: `LOADTEST_RESULT_HERE`
+Result against the live API on 30 December 2026: of 60 requests, 30 were created and 30 were limited. Reads kept working.
+
+![Load test output](docs/loadtest.png)
+
+**A mistake I caught only after deploying:** at first, none of the 60 requests were limited. Render puts several proxies in front of the app, so every request seemed to come from a different address. Setting `TRUST_PROXY=3` fixed it. I also checked that a faked `X-Forwarded-For` header does not get around the limit.
 
 ## Tests
 

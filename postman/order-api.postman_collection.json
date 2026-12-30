@@ -2,12 +2,12 @@
   "info": {
     "name": "Order API (BE-CTC-2026)",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Run top to bottom. Set the apiKey variable first. Example responses were recorded from http://localhost:3311."
+    "description": "Run top to bottom. Set the apiKey variable first. Example responses were recorded from https://ctc-order-api-oqzh.onrender.com."
   },
   "variable": [
     {
       "key": "baseUrl",
-      "value": "http://localhost:3311"
+      "value": "https://ctc-order-api-oqzh.onrender.com"
     },
     {
       "key": "apiKey",
@@ -148,7 +148,7 @@
               "value": "application/json"
             }
           ],
-          "body": "{\n  \"id\": \"77f111f5-4ce7-4835-bb36-8a2899b19887\",\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"currency\": \"INR\",\n  \"items\": [\n    {\n      \"product\": \"Silk saree\",\n      \"quantity\": 1,\n      \"unitPrice\": 899900,\n      \"lineTotal\": 899900\n    },\n    {\n      \"product\": \"Cotton kurta\",\n      \"quantity\": 2,\n      \"unitPrice\": 149900,\n      \"lineTotal\": 299800\n    }\n  ],\n  \"total\": 1199700,\n  \"status\": \"pending\",\n  \"createdAt\": \"2026-12-29T12:17:35.592Z\",\n  \"updatedAt\": \"2026-12-29T12:17:35.592Z\"\n}"
+          "body": "{\n  \"id\": \"f941b5c6-3e11-49a4-976e-92681ba37243\",\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"currency\": \"INR\",\n  \"items\": [\n    {\n      \"product\": \"Silk saree\",\n      \"quantity\": 1,\n      \"unitPrice\": 899900,\n      \"lineTotal\": 899900\n    },\n    {\n      \"product\": \"Cotton kurta\",\n      \"quantity\": 2,\n      \"unitPrice\": 149900,\n      \"lineTotal\": 299800\n    }\n  ],\n  \"total\": 1199700,\n  \"status\": \"pending\",\n  \"createdAt\": \"2026-12-30T07:52:34.170Z\",\n  \"updatedAt\": \"2026-12-30T07:52:34.170Z\"\n}"
         }
       ]
     },
@@ -230,7 +230,7 @@
               "value": "application/json"
             }
           ],
-          "body": "{\n  \"id\": \"77f111f5-4ce7-4835-bb36-8a2899b19887\",\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"currency\": \"INR\",\n  \"items\": [\n    {\n      \"product\": \"Silk saree\",\n      \"quantity\": 1,\n      \"unitPrice\": 899900,\n      \"lineTotal\": 899900\n    },\n    {\n      \"product\": \"Cotton kurta\",\n      \"quantity\": 2,\n      \"unitPrice\": 149900,\n      \"lineTotal\": 299800\n    }\n  ],\n  \"total\": 1199700,\n  \"status\": \"pending\",\n  \"createdAt\": \"2026-12-29T12:17:35.592Z\",\n  \"updatedAt\": \"2026-12-29T12:17:35.592Z\"\n}"
+          "body": "{\n  \"id\": \"f941b5c6-3e11-49a4-976e-92681ba37243\",\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"currency\": \"INR\",\n  \"items\": [\n    {\n      \"product\": \"Silk saree\",\n      \"quantity\": 1,\n      \"unitPrice\": 899900,\n      \"lineTotal\": 899900\n    },\n    {\n      \"product\": \"Cotton kurta\",\n      \"quantity\": 2,\n      \"unitPrice\": 149900,\n      \"lineTotal\": 299800\n    }\n  ],\n  \"total\": 1199700,\n  \"status\": \"pending\",\n  \"createdAt\": \"2026-12-30T07:52:34.170Z\",\n  \"updatedAt\": \"2026-12-30T07:52:34.170Z\"\n}"
         }
       ]
     },
@@ -278,7 +278,7 @@
               "value": "application/json"
             }
           ],
-          "body": "{\n  \"id\": \"77f111f5-4ce7-4835-bb36-8a2899b19887\",\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"currency\": \"INR\",\n  \"items\": [\n    {\n      \"product\": \"Silk saree\",\n      \"quantity\": 1,\n      \"unitPrice\": 899900,\n      \"lineTotal\": 899900\n    },\n    {\n      \"product\": \"Cotton kurta\",\n      \"quantity\": 2,\n      \"unitPrice\": 149900,\n      \"lineTotal\": 299800\n    }\n  ],\n  \"total\": 1199700,\n  \"status\": \"pending\",\n  \"createdAt\": \"2026-12-29T12:17:35.592Z\",\n  \"updatedAt\": \"2026-12-29T12:17:35.592Z\"\n}"
+          "body": "{\n  \"id\": \"f941b5c6-3e11-49a4-976e-92681ba37243\",\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"currency\": \"INR\",\n  \"items\": [\n    {\n      \"product\": \"Silk saree\",\n      \"quantity\": 1,\n      \"unitPrice\": 899900,\n      \"lineTotal\": 899900\n    },\n    {\n      \"product\": \"Cotton kurta\",\n      \"quantity\": 2,\n      \"unitPrice\": 149900,\n      \"lineTotal\": 299800\n    }\n  ],\n  \"total\": 1199700,\n  \"status\": \"pending\",\n  \"createdAt\": \"2026-12-30T07:52:34.170Z\",\n  \"updatedAt\": \"2026-12-30T07:52:34.170Z\"\n}"
         }
       ]
     },
@@ -326,7 +326,7 @@
               "value": "application/json"
             }
           ],
-          "body": "{\n  \"data\": [\n    {\n      \"id\": \"77f111f5-4ce7-4835-bb36-8a2899b19887\",\n      \"customer\": {\n        \"name\": \"Asha Verma\",\n        \"email\": \"asha@example.com\"\n      },\n      \"currency\": \"INR\",\n      \"items\": [\n        {\n          \"product\": \"Silk saree\",\n          \"quantity\": 1,\n          \"unitPrice\": 899900,\n          \"lineTotal\": 899900\n        },\n        {\n          \"product\": \"Cotton kurta\",\n          \"quantity\": 2,\n          \"unitPrice\": 149900,\n          \"lineTotal\": 299800\n        }\n      ],\n      \"total\": 1199700,\n      \"status\": \"pending\",\n      \"createdAt\": \"2026-12-29T12:17:35.592Z\",\n      \"updatedAt\": \"2026-12-29T12:17:35.592Z\"\n    }\n  ],\n  \"nextCursor\": null\n}"
+          "body": "{\n  \"data\": [\n    {\n      \"id\": \"f941b5c6-3e11-49a4-976e-92681ba37243\",\n      \"customer\": {\n        \"name\": \"Asha Verma\",\n        \"email\": \"asha@example.com\"\n      },\n      \"currency\": \"INR\",\n      \"items\": [\n        {\n          \"product\": \"Silk saree\",\n          \"quantity\": 1,\n          \"unitPrice\": 899900,\n          \"lineTotal\": 899900\n        },\n        {\n          \"product\": \"Cotton kurta\",\n          \"quantity\": 2,\n          \"unitPrice\": 149900,\n          \"lineTotal\": 299800\n        }\n      ],\n      \"total\": 1199700,\n      \"status\": \"pending\",\n      \"createdAt\": \"2026-12-30T07:52:34.170Z\",\n      \"updatedAt\": \"2026-12-30T07:52:34.170Z\"\n    }\n  ],\n  \"nextCursor\": null\n}"
         }
       ]
     },
@@ -400,7 +400,7 @@
               "value": "application/json"
             }
           ],
-          "body": "{\n  \"id\": \"77f111f5-4ce7-4835-bb36-8a2899b19887\",\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"currency\": \"INR\",\n  \"items\": [\n    {\n      \"product\": \"Silk saree\",\n      \"quantity\": 2,\n      \"unitPrice\": 899900,\n      \"lineTotal\": 1799800\n    }\n  ],\n  \"total\": 1799800,\n  \"status\": \"pending\",\n  \"createdAt\": \"2026-12-29T12:17:35.592Z\",\n  \"updatedAt\": \"2026-12-29T12:17:35.620Z\"\n}"
+          "body": "{\n  \"id\": \"f941b5c6-3e11-49a4-976e-92681ba37243\",\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"currency\": \"INR\",\n  \"items\": [\n    {\n      \"product\": \"Silk saree\",\n      \"quantity\": 2,\n      \"unitPrice\": 899900,\n      \"lineTotal\": 1799800\n    }\n  ],\n  \"total\": 1799800,\n  \"status\": \"pending\",\n  \"createdAt\": \"2026-12-30T07:52:34.170Z\",\n  \"updatedAt\": \"2026-12-30T07:52:34.700Z\"\n}"
         }
       ]
     },
@@ -474,7 +474,7 @@
               "value": "application/json"
             }
           ],
-          "body": "{\n  \"id\": \"77f111f5-4ce7-4835-bb36-8a2899b19887\",\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"currency\": \"INR\",\n  \"items\": [\n    {\n      \"product\": \"Silk saree\",\n      \"quantity\": 2,\n      \"unitPrice\": 899900,\n      \"lineTotal\": 1799800\n    }\n  ],\n  \"total\": 1799800,\n  \"status\": \"paid\",\n  \"createdAt\": \"2026-12-29T12:17:35.592Z\",\n  \"updatedAt\": \"2026-12-29T12:17:35.627Z\"\n}"
+          "body": "{\n  \"id\": \"f941b5c6-3e11-49a4-976e-92681ba37243\",\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"currency\": \"INR\",\n  \"items\": [\n    {\n      \"product\": \"Silk saree\",\n      \"quantity\": 2,\n      \"unitPrice\": 899900,\n      \"lineTotal\": 1799800\n    }\n  ],\n  \"total\": 1799800,\n  \"status\": \"paid\",\n  \"createdAt\": \"2026-12-30T07:52:34.170Z\",\n  \"updatedAt\": \"2026-12-30T07:52:34.836Z\"\n}"
         }
       ]
     },
@@ -596,7 +596,7 @@
               "value": "application/json"
             }
           ],
-          "body": "{\n  \"id\": \"77f111f5-4ce7-4835-bb36-8a2899b19887\",\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"currency\": \"INR\",\n  \"items\": [\n    {\n      \"product\": \"Silk saree\",\n      \"quantity\": 2,\n      \"unitPrice\": 899900,\n      \"lineTotal\": 1799800\n    }\n  ],\n  \"total\": 1799800,\n  \"status\": \"cancelled\",\n  \"createdAt\": \"2026-12-29T12:17:35.592Z\",\n  \"updatedAt\": \"2026-12-29T12:17:35.636Z\"\n}"
+          "body": "{\n  \"id\": \"f941b5c6-3e11-49a4-976e-92681ba37243\",\n  \"customer\": {\n    \"name\": \"Asha Verma\",\n    \"email\": \"asha@example.com\"\n  },\n  \"currency\": \"INR\",\n  \"items\": [\n    {\n      \"product\": \"Silk saree\",\n      \"quantity\": 2,\n      \"unitPrice\": 899900,\n      \"lineTotal\": 1799800\n    }\n  ],\n  \"total\": 1799800,\n  \"status\": \"cancelled\",\n  \"createdAt\": \"2026-12-30T07:52:34.170Z\",\n  \"updatedAt\": \"2026-12-30T07:52:35.089Z\"\n}"
         }
       ]
     },
